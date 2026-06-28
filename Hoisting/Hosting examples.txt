@@ -1,0 +1,644 @@
+What is Hoisting? (1-line interview answer)
+
+Hoisting is JavaScript’s behavior of moving variable and function declarations to the top of their scope before execution.
+
+⚠️ Only declarations are hoisted, not initializations.
+
+2️⃣ Variable Hoisting (var)
+Example 1: Basic
+console.log(a);
+var a = 10;
+
+
+Output:
+
+undefined
+
+
+Why?
+
+var a;        // hoisted
+console.log(a);
+a = 10;
+
+
+✅ var is hoisted and initialized with undefined.
+
+Example 2: Interview Trick
+var a = 10;
+function test() {
+  console.log(a);
+  var a = 20;
+}
+test();
+
+
+Output:
+
+undefined
+
+
+Why?
+
+function test() {
+  var a;          // local hoisting
+  console.log(a); // undefined
+  a = 20;
+}
+
+3️⃣ let and const Hoisting (Very Important)
+Example 3
+console.log(a);
+let a = 10;
+
+
+Output:
+
+ReferenceError
+
+
+Why?
+
+let & const are hoisted
+
+BUT they are in Temporal Dead Zone (TDZ) until initialization
+
+📌 Interview line:
+
+let and const are hoisted but not accessible before declaration.
+
+Example 4
+{
+  console.log(b);
+  let b = 20;
+}
+
+
+❌ ReferenceError due to TDZ
+
+4️⃣ Function Hoisting
+Example 5: Function Declaration
+hello();
+
+function hello() {
+  console.log("Hello World");
+}
+
+
+Output:
+
+Hello World
+
+
+✅ Fully hoisted (name + body)
+
+Example 6: Function Expression
+hello();
+
+var hello = function () {
+  console.log("Hello");
+};
+
+
+Output:
+
+TypeError: hello is not a function
+
+
+Why?
+
+var hello;   // hoisted
+hello();     // undefined()
+
+Example 7: Arrow Function
+test();
+
+const test = () => {
+  console.log("Hi");
+};
+
+
+❌ ReferenceError (TDZ)
+
+5️⃣ Hoisting Priority (Very Important Interview Question)
+Example 8
+foo();
+
+var foo = function () {
+  console.log("var function");
+};
+
+function foo() {
+  console.log("normal function");
+}
+
+
+Output:
+
+normal function
+
+
+✅ Function declarations have higher priority than var.
+
+6️⃣ Hoisting Inside Blocks
+Example 9
+if (true) {
+  var x = 10;
+}
+console.log(x);
+
+
+Output:
+
+10
+
+
+❗ var is function-scoped, not block-scoped.
+
+Example 10
+if (true) {
+  let y = 20;
+}
+console.log(y);
+
+
+❌ ReferenceError (block-scoped)
+
+7️⃣ Real-Time Scenario Examples
+Example 11: Bug in Production
+if (!isLoggedIn) {
+  var isLoggedIn = true;
+}
+console.log(isLoggedIn);
+
+
+Output:
+
+true
+
+
+Why dangerous?
+
+var isLoggedIn is hoisted
+
+Condition becomes if (!undefined)
+
+✅ Real-time lesson:
+Never use var for critical logic.
+
+Example 12: Event Handler Issue
+console.log(user);
+
+setTimeout(() => {
+  console.log(user);
+}, 1000);
+
+var user = "Ravi";
+
+
+Output:
+
+undefined
+Ravi
+
+/*Step 1: Hoisting happens first (very important)
+
+Because user is declared with var, JavaScript hoists the declaration to the top:
+
+Internally, the code becomes:
+
+var user;   // hoisted, value = undefined
+
+console.log(user);
+
+setTimeout(() => {
+  console.log(user);
+}, 1000);
+
+user = "Ravi";
+
+Step 2: First console.log(user)
+
+At this moment:
+
+user exists
+
+But its value is undefined
+
+So this prints:
+
+undefined
+
+
+✔️ That explains the first line
+
+Step 3: setTimeout is registered (not executed yet)
+setTimeout(() => {
+  console.log(user);
+}, 1000);
+
+
+Important point:
+
+JavaScript does NOT execute this immediately
+
+It says:
+👉 “Okay, run this function after 1 second”
+
+The arrow function remembers the variable user by reference, not its current value
+
+Step 4: Assignment happens before 1 second
+var user = "Ravi";
+
+
+Now:
+
+user = "Ravi"
+
+
+So the variable user is updated before the timeout callback runs.
+
+Step 5: After 1 second ⏱️
+
+The callback finally runs:
+
+console.log(user);
+
+
+At this time:
+
+user already holds "Ravi"
+
+So it prints:
+
+Ravi
+
+
+✔️ That explains the second line
+
+Key Concept (this is the real magic 🧠)
+❗ Closures + async
+
+The setTimeout callback:
+
+Does not take a snapshot of user
+
+It accesses the same variable when it runs later
+
+Since the value changed in the meantime, it prints the updated value
+
+Why this is dangerous in real projects 😬
+
+Using var with async code can cause:
+
+Unexpected undefined
+
+Wrong values in callbacks
+
+Bugs that are very hard to trace
+
+✅ Best Practice (Real-world rule)
+let user = "Ravi";
+
+
+Using let:
+
+No hoisting confusion
+
+No accidental undefined
+
+Cleaner async behavior
+
+Interview-ready one-liner 🎯
+
+setTimeout callbacks access variables by reference, and because var is hoisted and function-scoped, the updated value is printed when the callback executes.
+
+If you want, next I can show:
+
+Same example with let
+
+OR a real bug scenario from production code
+
+Just tell me 👌
+
+Do you like this personality?
+*/
+
+8️⃣ Global vs Local Hoisting
+Example 13
+var a = 10;
+
+function test() {
+  console.log(a);
+  var a = 20;
+}
+test();
+
+
+Output:
+
+undefined
+
+
+📌 Local scope hoisting overrides global variable.
+
+9️⃣ Multiple Declarations
+Example 14
+var a = 10;
+var a = 20;
+console.log(a);
+
+
+Output:
+
+20
+
+
+Allowed with var, ❌ not allowed with let / const.
+
+🔟 Const Hoisting (Trick Question)
+Example 15
+console.log(x);
+const x = 5;
+
+
+❌ ReferenceError
+⚠️ const must be initialized at declaration.
+
+1️⃣1️⃣ One-Line Interview Q&A
+
+Q: Are let and const hoisted?
+✔️ Yes, but they are in TDZ.
+
+Q: Which is fully hoisted?
+✔️ Function declarations.
+
+Q: Why avoid var?
+✔️ Function scope + unexpected hoisting bugs.
+
+Q: What causes undefined instead of error?
+✔️ var hoisting.
+
+1️⃣2️⃣ Final Practice Challenge (Interview Level)
+
+Try to predict output:
+
+console.log(a);
+console.log(b);
+
+var a = 10;
+let b = 20;
+
+
+✅ Answer:
+
+undefined
+ReferenceError
+
+
+
+
+
+
+1️⃣ What JavaScript does first (Hoisting)
+
+var declarations are hoisted to the top of the scope and initialized as undefined.
+
+So internally, JavaScript treats your code like this:
+
+var isLoggedIn;          // hoisted
+
+if (!isLoggedIn) {
+  isLoggedIn = true;    // assignment
+}
+
+console.log(isLoggedIn);
+
+2️⃣ Now execution starts
+Step 1
+var isLoggedIn; // value = undefined
+
+Step 2
+if (!isLoggedIn)
+
+
+isLoggedIn is undefined
+
+!undefined → true
+
+So the if condition passes ✅
+
+Step 3 (inside if)
+isLoggedIn = true;
+
+
+Now:
+
+isLoggedIn === true
+
+Step 4
+console.log(isLoggedIn);
+
+
+Prints:
+
+true
+
+3️⃣ Why this feels confusing
+
+You think this is happening:
+
+if (!isLoggedIn) {   // ❌ variable not declared yet?
+  var isLoggedIn = true;
+}
+
+
+But JavaScript already created isLoggedIn before this line because of hoisting.
+
+🧠 Key Rule to Remember
+
+var is function-scoped, NOT block-scoped
+
+So the if block does not create a new variable.
+
+🔍 What if we used let? (Very important)
+if (!isLoggedIn) {
+  let isLoggedIn = true;
+}
+console.log(isLoggedIn);
+
+Result:
+ReferenceError: isLoggedIn is not defined
+
+
+Because:
+
+let is block-scoped
+
+No hoisting like var
+
+✅ Final Summary (Interview Ready)
+
+var is hoisted and initialized as undefined
+
+!undefined evaluates to true
+
+Assignment happens inside if
+
+Final value becomes true
+
+If you want, I can also explain:
+
+var vs let vs const in interviews
+
+Similar tricky JavaScript questions
+
+How to avoid this bug in real projects
+
+Just say 👍
+
+!undefined → true  (here how it will become true ?)
+
+Good question 👍
+This is pure JavaScript type-conversion logic. Let’s make it very clear.
+
+Step 1️⃣ What is undefined in a boolean context?
+
+JavaScript converts values to boolean when needed.
+
+This conversion uses truthy / falsy rules.
+
+Falsy values in JavaScript:
+false
+0
+-0
+""          // empty string
+null
+undefined
+NaN
+
+
+👉 undefined is falsy
+
+Step 2️⃣ Boolean conversion
+
+When JavaScript evaluates:
+
+if (undefined)
+
+
+It internally does:
+
+Boolean(undefined) → false
+
+Step 3️⃣ Apply the NOT (!) operator
+
+The ! operator negates the boolean value.
+
+!undefined
+↓
+!false
+↓
+true
+
+🔎 One-line internal flow
+!undefined
+→ !Boolean(undefined)
+→ !false
+→ true
+
+🔥 Try this in console (proof)
+console.log(Boolean(undefined)); // false
+console.log(!undefined);         // true
+
+🧠 Easy way to remember (Interview Tip)
+
+If something is missing / empty / not set, JavaScript treats it as false
+Adding ! flips it to true
+
+Final Answer
+
+!undefined becomes true because:
+
+undefined is falsy
+
+! converts it to true
+
+If you want, next I can explain:
+
+Why ![] is false
+
+Why !!"text" is true
+
+Most confusing JavaScript truthy/falsy interview questions
+
+
+
+
+/*
+Your code:
+sayHello(); // ❌ TypeError: sayHello is not a function
+
+var sayHello = function() {
+  console.log("Hello!");
+};
+
+Step 1: Hoisting of variables
+
+In JavaScript, variables declared with var are hoisted. But here’s the key:
+
+Only the declaration is hoisted, not the value or function assigned to it.
+
+So internally, before code runs, the engine sees:
+
+var sayHello; // hoisted, but value is undefined
+
+sayHello(); // ❌ sayHello is undefined here
+
+sayHello = function() {
+  console.log("Hello!");
+};
+
+Step 2: What happens when you call it
+
+At sayHello();, the variable exists in memory, but its value is undefined.
+
+Trying to call undefined() gives a TypeError, because undefined is not a function.
+
+Step 3: After the assignment
+sayHello(); // ✅ now it works
+
+
+Once the engine reaches the assignment line:
+
+sayHello = function() { console.log("Hello!"); };
+
+
+sayHello now points to the function, and calling it works perfectly.
+
+✅ Key Difference From Function Declarations
+
+Function Declaration:
+
+sayHello(); // ✅ works
+
+function sayHello() {
+  console.log("Hello!");
+}
+
+
+Entire function (name + body) is hoisted.
+
+You can call it before its declaration because it’s fully loaded into memory first.
+
+Function Expression:
+
+sayHello(); // ❌ fails
+
+var sayHello = function() { console.log("Hello!"); };
+
+
+Only the variable is hoisted (as undefined), not the function body.
+
+Calling it too early fails.
+*/

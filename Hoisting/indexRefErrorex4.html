@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+<body>
+    <script>
+
+        // 1)let cout=2; 
+        // console.log(count); //indexRefErrorex4.html:8 Uncaught ReferenceError: count is not defined
+
+        // sayHello(); 
+        // 2) sayHello is not defined
+        /*
+            Fix it
+            function sayHello()
+            {
+                console.log("Hello");
+            }
+            sayHello();
+
+        */
+
+        //3)
+        let num = 10;
+        num(); //type error (num is not a function)
+
+
+
+        /*
+           const city;   // ❌ not allowed
+👉 Because const means constant reference — JS must know its value immediately.
+        */
+
+        /*console.log(a);
+const a; SyntaxError: Missing initializer in const declaration
+*/
+
+
+
+
+        /*Your code
+      console.log(a);
+      const a = 10;
+      
+      What JavaScript does internally (step-by-step)
+      1️⃣ Creation phase (before execution)
+      
+      JS scans the code
+      
+      Sees const a
+      
+      Hoists a
+      
+      ❗ But does NOT initialize it
+      
+      a is placed in Temporal Dead Zone (TDZ)
+      
+      👉 At this point:
+      
+      a exists
+      
+      but is unusable
+      
+      2️⃣ Execution phase (top → bottom)
+      console.log(a);
+      
+      
+      ❌ JS tries to access a
+      
+      a is still inside TDZ
+      
+      Accessing is illegal
+      
+      So JS throws:
+      
+      ReferenceError: Cannot access 'a' before initialization
+      
+      
+      🚨 Execution stops here
+      → next line is never executed
+      
+      3️⃣ TDZ ends ONLY here
+      const a = 10;
+      
+      
+      a gets initialized
+      
+      TDZ ends at this exact line
+      
+      From now on, a is safe to use
+      
+      But ❗ this line is never reached because the error already happened.
+      
+      Timeline view (super important)
+      // TDZ starts here
+      console.log(a);   ❌ ReferenceError
+      const a = 10;     // TDZ ends here (never reached)
+      
+      Key rule to remember 🔑
+      
+      TDZ is about access, not existence
+      
+      Variable exists
+      
+      But cannot be touched until initialization line
+      
+      Compare with let (same TDZ behavior)
+      console.log(b);
+      let b = 10;
+      
+      
+      ❌ Same error:
+      
+      ReferenceError: Cannot access 'b' before initialization
+      
+      Compare with var (NO TDZ)
+      console.log(c);
+      var c = 10;
+      
+      
+      ✔️ Output:
+      
+      undefined
+      
+      
+      Why?
+      
+      var is hoisted and initialized to undefined
+      
+      No TDZ
+      
+      One-line interview answer ⭐
+      
+      In const a = 10, a is hoisted but kept in the Temporal Dead Zone from the start of the scope until its declaration line. Any access during this period throws a ReferenceError.
+      */
+
+
+
+
+
+    </script>
+</body>
+
+</html>
+
+<!-- 
+/*Error Type	Meaning
+ReferenceError	Variable/function doesn’t exist
+TypeError	Variable exists but wrong type usage
+SyntaxError	Code structure is wrong
+*/ -->
+
+
+<!-- /*
+SyntaxError: Missing initializer in const declaration
+console.log(a);
+const a;
+
+*/ -->
+
+<!-- 
+/*
+console.log(a);  ReferenceError: Cannot access 'a' before initialization
+let a;   or const a=10 (if i use const will get error like ReferenceError: Cannot access 'a' before initialization)
+
+*/ -->

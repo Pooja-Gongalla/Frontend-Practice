@@ -1,0 +1,203 @@
+<!-- /*A ReferenceError is a JavaScript error that happens when you try to use a variable or function that JavaScript doesn’t know about (it’s not declared or not accessible in that scope).
+*/ -->
+
+<!DOCTYPE html>
+<html>
+<body>
+    <script>
+       /* 1) console.log(age);  //indexRefErrorex3.html:8 Uncaught ReferenceError: Cannot access 'age' before initialization
+         let age=20; if i use let or const for both of them will get the same error 
+        */
+
+
+        /*2) console.log(age);  //ReferenceError: age is not defined 
+
+            
+              fix
+               let age=25;
+               console.log(age);
+         */
+
+
+        /* 3)console.log(name); 
+           const name="pooja";
+        */
+   
+  
+        /*
+          function test()
+          {
+                const city="abc";
+          }
+        console.log(city); //reference error: city is not defined
+        */
+       
+        //const city;  // is i use const i got this error Uncaught SyntaxError: Missing initializer in const declaration 
+         let city; //it is working fine with let only.
+        function test()
+          {
+             city="abc";
+            // console.log(city);
+          }
+          test();
+        console.log(city); //reference error: city is not defined
+
+        /*Why const city; gives SyntaxError
+const city;
+
+
+❌ Error:
+
+Uncaught SyntaxError: Missing initializer in const declaration
+
+Reason:
+
+const MUST be initialized at the time of declaration.
+
+✔️ Valid:
+
+const city = "abc";
+
+
+❌ Invalid:
+
+const city;   // ❌ not allowed
+
+
+👉 Because const means constant reference — JS must know its value immediately.
+
+2️⃣ Why let city; works
+let city;
+
+
+✔️ This is allowed.
+
+let allows declaration without initialization
+
+Default value = undefined
+
+Value can be assigned later
+
+That’s why this works:
+
+let city;
+
+function test() {
+  city = "abc";
+}
+
+test();
+console.log(city); // "abc"
+
+3️⃣ Why your comment says “ReferenceError” (important correction)
+
+This line:
+
+console.log(city);
+
+
+❌ Will NOT throw ReferenceError if let city; exists
+It will correctly log "abc".
+
+ReferenceError happens only if city was never declared.
+
+Example:
+
+function test() {
+  city = "abc";
+}
+
+test();
+console.log(city); // ❌ ReferenceError (in strict mode)
+
+4️⃣ Why const cannot work in your scenario
+
+Your flow is:
+
+Declare variable
+
+Assign later inside function
+
+This is ❌ not allowed with const
+
+const city;        // ❌ must initialize here
+city = "abc";     // ❌ reassignment not allowed
+
+5️⃣ Correct ways to use const
+✅ Option 1: Initialize immediately
+const city = "abc";
+console.log(city);
+
+✅ Option 2: If value changes later → use let
+let city;
+
+function test() {
+  city = "abc";
+}
+
+test();
+console.log(city);
+
+6️⃣ Core difference (interview gold ⭐)
+Feature	let	const
+Must initialize immediately	❌ No	✅ Yes
+Can assign later	       ✅ Yes	❌ No
+Can reassign	           ✅ Yes	❌ No
+Block scoped            	✅ Yes	✅ Yes
+🔑 One-line rule to remember
+
+Use const when the value will NEVER change
+Use let when the value is assigned or changed later
+*/
+    
+
+    </script>
+</body>
+</html>
+
+
+<!-- /*Your code (simplified)
+console.log(age);   // ❌ error here
+
+let age = 25;
+
+console.log(name); // ❌ this would also error
+const name = "pooja";
+
+Why error comes for age
+
+age is declared using let.
+
+let and const are hoisted
+
+BUT they are placed in the Temporal Dead Zone (TDZ)
+
+You cannot access them before declaration
+
+So this line:
+
+console.log(age);
+
+
+throws:
+
+ReferenceError: Cannot access 'age' before initialization
+
+
+⚠️ Once this error occurs, JavaScript stops executing further lines
+
+Why error is NOT shown for name
+
+Even though this line is also wrong:
+
+console.log(name);
+
+
+JavaScript never reaches it, because:
+
+Execution already stopped at the age error
+
+JS is single-threaded and stops on runtime errors
+
+👉 That’s why you see only one error, not two.
+*/ -->

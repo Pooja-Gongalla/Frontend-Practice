@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <script>
+       /* getName();
+        console.log(x);
+        console.log(getName);
+        var x = 10;
+        function getName() {
+
+        }    */
+
+        getName();
+        console.log(x);
+      
+        console.log(getName);
+        var x = 10;
+        function getName2() // or var getName2=function() here getName2 behave like a variable so getName2 will allocate as undefined in memory
+        {
+         
+        }
+       var getName= ()=> {
+            console.log();
+        }  
+       
+        /*
+        ERROR!
+/tmp/pgkyO4YDLc/main.js:14
+ getName();
+ ^
+
+TypeError: getName is not a function
+*/
+    </script>
+</body>
+
+</html>
+
+
+
+
+
+<!-- 
+PHASE 1: Memory Creation Phase (Hoisting)
+
+JavaScript scans the entire code first and allocates memory.
+
+🔹 Step-by-step memory allocation
+1️⃣ var x
+var x = 10;
+
+
+➡️ var is hoisted
+➡️ Value = undefined
+
+x → undefined
+
+2️⃣ Function declaration
+function getName2() {}
+
+
+➡️ Fully hoisted
+➡️ Entire function stored in memory
+
+getName2 → ƒ getName2() {}
+
+3️⃣ Function expression with var
+var getName = () => {};
+
+
+⚠️ Important:
+
+This is NOT a function declaration
+
+It’s a variable declaration
+
+➡️ Only variable name is hoisted
+➡️ Value = undefined
+
+getName → undefined
+
+✅ Final Memory Snapshot (Before Execution)
+x        → undefined
+getName → undefined
+getName2 → ƒ getName2() {}
+
+
+📌 Arrow function body is NOT in memory yet
+
+▶️ PHASE 2: Execution Phase (Line by Line)
+
+Now JS starts executing from top to bottom.
+
+▶️ Line 1
+getName();
+
+
+➡️ JS looks for getName in memory
+➡️ Finds: undefined
+
+❌ ERROR:
+
+TypeError: getName is not a function
+
+
+🚨 Execution stops here
+Nothing below this line runs.
+
+❓ What if this line didn’t stop execution?
+
+(Just for understanding 👇)
+
+▶️ console.log(x);
+undefined
+
+▶️ console.log(getName);
+undefined
+
+▶️ var x = 10;
+x → 10
+
+▶️ var getName = () => {...}
+getName → ƒ () => {}
+
+🔥 Why this error happens (core concept)
+
+Arrow functions behave like variables, not like function declarations
+
+So this fails:
+
+getName(); // ❌
+var getName = () => {};
+
+
+But this works:
+
+getName2(); // ✅
+function getName2() {}
+
+🧠 One-line rule to remember forever
+
+Only function declarations are fully hoisted.
+Arrow functions and function expressions follow variable hoisting rules.
+
+✅ How to FIX your code
+Option 1: Call after assignment
+var getName = () => {
+  console.log("Hello");
+};
+
+getName();
+
+Option 2: Use function declaration
+getName();
+
+function getName() {
+  console.log("Hello");
+}
+
+📌 Interview-ready memory table
+Identifier	Type	Memory Phase Value
+x	var	undefined
+getName	var + arrow fn	undefined
+getName2	function declaration	full function -->
+
+
+
+
+
+
+
+<!-- /*
+
+Your code (simplified)
+getName();
+console.log(x);
+console.log(getName);
+
+var x = 7;
+function getName() {
+}
+
+
+JavaScript runs in 2 phases
+1️⃣ Memory Creation Phase (Hoisting phase)
+Before any line is executed, JavaScript scans the entire file and allocates memory.
+2️⃣ Execution Phase
+Now JavaScript runs the code line by line.
+
+1️⃣ Memory Creation Phase (MOST IMPORTANT)
+JavaScript goes through your code and stores things in memory like this:
+🔹 Function declarations
+function getName() {}
+
+➡️ Stored fully in memory
+➡️ The entire function body is saved
+➡️ That’s why you see this in DevTools:
+getName: ƒ getName()
+
+✅ This is why getName() works even before it is written in code
+
+🔹 var variables
+var x = 7;
+
+➡️ Only the variable name is stored
+➡️ Value is set to undefined
+So memory looks like:
+x: undefined
+
+
+🔹 Final Memory Snapshot
+Before execution starts, memory looks like this:
+getName → function getName() {}
+x       → undefined
+
+📌 This is exactly what your Scope tab is showing.
+
+2️⃣ Execution Phase (Line by line)
+Now JavaScript starts executing:
+
+▶️ Line 1
+getName();
+
+✅ JS finds getName in memory
+✅ Function is already stored
+✅ Function executes successfully
+✔️ No error
+
+▶️ Line 2
+console.log(x);
+
+➡️ x exists in memory
+➡️ Value is still undefined
+📤 Output:
+undefined
+
+
+▶️ Line 3
+console.log(getName);
+
+➡️ Prints the function itself
+📤 Output:
+ƒ getName() {}
+
+
+▶️ Line 4
+var x = 7;
+
+➡️ Now undefined is replaced with 7
+Memory becomes:
+x → 7
+
+
+🔥 Why getName is already in memory?
+Because:
+✅ Function declarations are hoisted completely
+✅ JavaScript stores the entire function body
+✅ That’s why you can call it before definition
+
+⚠️ Compare with function expression (VERY IMPORTANT)
+getName(); // ❌ ERROR
+
+var getName = function () {};
+
+Memory phase:
+getName → undefined
+
+Execution:
+getName(); // TypeError: getName is not a function
+
+👉 Because only variable name is hoisted, not the function body.
+
+One-line summary 🧠
+
+Function declarations are stored fully in memory during the creation phase, but var variables are stored as undefined.
+
+That’s why getName already exists in memory in your screenshot 👌
+
+If you want, next I can:
+
+
+Explain this using call stack diagrams
+
+
+Compare var vs let vs const memory behavior
+
+
+Explain Temporal Dead Zone visually
+
+
+Just tell me 🙂
+*/ -->

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet">
+</head>
+</body>
+
+     <script>
+        function abc()
+        {
+            var a=1;
+        setTimeout(function() //many people think that setTimeout will wait here but no js does not wait for anyone
+          {
+               /*function forms a closure and this fun remembers the reference to a and it is like forms a closure
+                  wherever the fun goes it takes reference of i along with it is closure
+
+
+                  setTimeout here it will do takes a call back fun function() and attaches 3000 timer to it and it stores it somewhere and js proceeds it does not wait for anything it just goes next line and print Namasthe js
+
+                  once the timer expires its put into callstack and runs it
+               */
+             console.log(a);
+          } ,1000)
+           console.log("Namasthe JS");
+        }
+        abc();
+     
+     </script>
+</body>
+
+</html>

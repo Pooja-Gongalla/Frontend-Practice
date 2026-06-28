@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <script>
+           {
+            const a=2;
+               b=5;
+           }
+           console.log(b);         
+    </script>
+</body>
+</html>
+
+
+<!-- /*Why is b printing 5?
+🔹 Reason: b becomes a global variable
+
+Because:
+
+b is assigned without var, let, or const
+
+JavaScript treats it as an implicit global variable (in non-strict mode)
+
+So internally, JS behaves like:
+
+window.b = 5; // in browser
+
+
+That’s why:
+
+console.log(b); // 5
+
+🔍 What about the block { }?
+
+{} alone does NOT create a scope
+
+Only these create scope:
+
+function
+
+if / for / while with let or const
+
+Modules
+
+So:
+
+{
+  b = 5;
+}
+
+
+👉 still assigns b to the global scope
+
+❌ Why a is NOT accessible
+const a = 1;
+
+
+const is block-scoped
+
+So a exists only inside { }
+
+console.log(a); // ❌ ReferenceError
+
+⚠️ IMPORTANT: What happens in strict mode
+"use strict";
+{
+  const a = 1;
+  b = 5; // ❌ ReferenceError
+}
+
+
+👉 In strict mode, JavaScript does NOT allow implicit globals
+
+🧠 Interview-ready explanation
+
+b is printed because assigning a variable without var, let, or const creates an implicit global variable in non-strict mode, making it accessible outside the block.
+
+🚫 Why implicit globals are dangerous
+
+Can cause memory leaks
+
+Leads to unexpected overwrites
+
+Hard to debug
+
+Breaks in strict mode
+
+✅ Best practice (ALWAYS do this)
+{
+  const a = 1;
+  let b = 5;
+}
+console.log(b); // ❌ ReferenceError (correct behavior)
+
+🔑 Final takeaway
+
+✔️ {} alone is not a scope
+✔️ const / let are block-scoped
+✔️ Assigning without declaration → global (non-strict)
+✔️ Strict mode prevents this bug
+
+If you want, I can also explain:
+
+How this behaves in browser vs Node
+
+How hoisting relates to this
+
+Similar tricky interview questions
+
+Just ask 😊
+
+what is strict and non strict mode please explain 
+*/ -->
+
+
+
+<!-- 
+/*What is Temporal Dead Zone (TDZ)?
+
+The Temporal Dead Zone is the time between:
+
+when a variable is declared, and
+
+when it is initialized
+
+During this time, the variable exists but cannot be accessed.
+
+If you try to access it → ❌ ReferenceError
+
+🔍 Which variables have TDZ?
+
+✔️ let
+✔️ const
+
+❌ var (no TDZ)
+
+📌 Simple example
+console.log(a); // ❌ ReferenceError
+let a = 10;
+
+
+Here:
+
+a is in TDZ from the start of the scope
+
+Accessing it before initialization throws an error
+
+🆚 Compare with var
+console.log(b); // ✅ undefined
+var b = 10;
+
+
+var is hoisted and initialized as undefined
+
+No TDZ
+
+🧠 Important rule
+
+Even this is NOT allowed:
+
+let x;
+console.log(x); // ✅ allowed (TDZ ended after declaration)
+
+
+TDZ ends only after the declaration line is executed.
+
+🔑 Why TDZ exists?
+
+Prevents bugs caused by accessing variables before they are ready
+
+Encourages clean, predictable code
+
+Makes JavaScript behave more like other languages
+
+📝 Interview-ready definition
+
+Temporal Dead Zone is the period from the start of a block until a let or const variable is initialized, during which accessing the variable results in a ReferenceError.
+
+TDZ also applies to const
+const y = 5;
+y = 10; // ❌ TypeError (different from TDZ)
+
+🎯 One-line takeaway
+
+TDZ = declared but not usable yet
+
+If you want, I can also explain:
+
+TDZ with const vs let
+
+TDZ inside functions & blocks
+
+*/ -->
